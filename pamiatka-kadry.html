@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ОТДЕЛ КАДРОВ | Памятка для сотрудников</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.2;
+            z-index: 0;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .header h2 {
+            font-size: 1.5rem;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+        
+        .header-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #7986cb;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            border-left: 5px solid #3949ab;
+        }
+        
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-title {
+            color: #1a237e;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #e8eaf6;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 15px;
+            color: #3949ab;
+        }
+        
+        .step-list {
+            list-style-type: none;
+            margin: 1.5rem 0;
+        }
+        
+        .step-list li {
+            margin-bottom: 1rem;
+            padding-left: 2.5rem;
+            position: relative;
+        }
+        
+        .step-list li:before {
+            content: counter(step-counter);
+            counter-increment: step-counter;
+            background: #3949ab;
+            color: white;
+            border-radius: 50%;
+            width: 26px;
+            height: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 1.5rem 0;
+        }
+        
+        @media (max-width: 768px) {
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .card {
+            background: #f8f9ff;
+            border-radius: 10px;
+            padding: 1.5rem;
+            border-top: 4px solid;
+        }
+        
+        .card.reject {
+            border-color: #f44336;
+        }
+        
+        .card.approve {
+            border-color: #4caf50;
+        }
+        
+        .card h3 {
+            margin-bottom: 1rem;
+            color: #1a237e;
+            font-size: 1.3rem;
+        }
+        
+        .important-note {
+            background: #fff8e1;
+            border-left: 4px solid #ffc107;
+            padding: 1.2rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+            font-weight: 600;
+        }
+        
+        .important-note i {
+            color: #ff9800;
+            margin-right: 10px;
+        }
+        
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+        
+        .process-flow {
+            background: #f9f9ff;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            border: 2px dashed #c5cae9;
+        }
+        
+        .process-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+        
+        .step-number {
+            background: #3949ab;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .roles-list {
+            background: #e8eaf6;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .role-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.8rem;
+            padding: 0.5rem 0;
+        }
+        
+        .role-icon {
+            background: #3949ab;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 0.9rem;
+        }
+        
+        .footer {
+            background: #1a237e;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+        }
+        
+        .footer p {
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+        }
+        
+        .contact-info {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .highlight {
+            background-color: #e3f2fd;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        
+        .link-placeholder {
+            color: #3949ab;
+            font-weight: 600;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="header-icon">
+                <i class="fas fa-users-cog"></i>
+            </div>
+            <h1>ОТДЕЛ КАДРОВ</h1>
+            <h2>ПАМЯТКА ДЛЯ СОТРУДНИКОВ</h2>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-tasks"></i> ОБЯЗАННОСТИ ОТДЕЛА КАДРОВ</h2>
+            <p>Основной задачей отдела кадров является:</p>
+            <ol class="step-list" style="counter-reset: step-counter;">
+                <li>Следить за дисциплиной в организации.</li>
+                <li>Наказывать нарушителей.</li>
+                <li>Осуществлять прием в организацию.</li>
+            </ol>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-file-alt"></i> РАССМОТРЕНИЕ ЭЛЕКТРОННЫХ ЗАЯВОК</h2>
+            <p><strong>Канал для рассмотрения:</strong> <span class="link-placeholder">ссылка на канал</span></p>
+            
+            <h3 style="margin-top: 1.5rem; color: #3949ab;">Как это делать?</h3>
+            <ol class="step-list" style="counter-reset: step-counter;">
+                <li>Проверка RP-ника и возраста кандидата (от 18 лет).</li>
+                <li>Проверка документов на актуальность и подлинность.</li>
+                <li>Общая оценка электронной заявки.</li>
+            </ol>
+            
+            <h3 style="margin-top: 2rem; color: #3949ab;">Варианты решения:</h3>
+            
+            <div class="two-column">
+                <div class="card reject">
+                    <h3><i class="fas fa-times-circle"></i> ОТКАЗ</h3>
+                    <p><strong>Шаблон сообщения:</strong></p>
+                    <div class="code-block">
+                        Здравствуйте, уважаемый [Имя Фамилия]!<br><br>
+                        Ваша электронная заявка была отклонена по причине:<br>
+                        <em>(Пример: Просрочено В/У/Мед. книжка)</em>
+                    </div>
+                </div>
+                
+                <div class="card approve">
+                    <h3><i class="fas fa-check-circle"></i> ОДОБРЕНО</h3>
+                    <p><strong>Шаблон сообщения:</strong></p>
+                    <div class="code-block">
+                        Здравствуйте, уважаемый [Имя Фамилия]!<br><br>
+                        Ваша электронная заявка одобрена.<br>
+                        Ждем вас в здании ЦОДД с 15:30 до 16:00.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-gavel"></i> ВЫДАЧА ДИСЦИПЛИНАРНЫХ ВЗЫСКАНИЙ</h2>
+            
+            <h3 style="color: #3949ab;">Как это делать?</h3>
+            <ol class="step-list" style="counter-reset: step-counter;">
+                <li>Сбор доказательств (скриншот с нарушением).</li>
+                <li>Заполнение формы в канале: <span class="link-placeholder">ссылка на канал</span>.</li>
+            </ol>
+            
+            <div class="important-note">
+                <i class="fas fa-exclamation-triangle"></i>
+                <strong>ВАЖНО!</strong> На отработку дисциплинарного взыскания дается <span class="highlight">7 суток</span>.
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-handshake"></i> ПРОВЕДЕНИЕ СОБЕСЕДОВАНИЙ</h2>
+            
+            <div class="process-flow">
+                <h3 style="color: #3949ab; margin-bottom: 1.5rem;">Порядок действий:</h3>
+                
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <div>
+                        <p><strong>Время и место:</strong> Ежедневно в <span class="highlight">22:00</span>. Собравшихся в холле кандидатов провожаем на заднюю парковку для удобства.</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <div>
+                        <p><strong>Проверка документов:</strong> Собираем строй и подзываем по одному для проверки документов.</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <div>
+                        <p><strong>Решение по кандидату:</strong></p>
+                        <div style="margin-left: 1rem;">
+                            <p><span class="highlight">ОДОБРЕНО:</span> Если документы в порядке — направляем в отдельный строй для одобренных.</p>
+                            <p><span class="highlight">ОТКАЗАНО:</span> Если документы неактуальны — отказываем и провожаем за территорию.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <div>
+                        <p><strong>Работа с одобренными кандидатами:</strong></p>
+                        <div style="margin-left: 1rem;">
+                            <p>Просим отправить запрос роли в спец. канал Discord по форме:</p>
+                            <div class="code-block">
+                                Имя Фамилия | ID Паспорта<br>
+                                Стажер<br>
+                                @Отдел кадров
+                            </div>
+                            
+                            <p>После запроса меняем никнейм сотрудника на:</p>
+                            <div class="code-block">
+                                Должность | Имя Фамилия
+                            </div>
+                            
+                            <p>Выдаем роли по порядку:</p>
+                            <div class="roles-list">
+                                <div class="role-item">
+                                    <div class="role-icon">1</div>
+                                    <div><span class="highlight">Отдел - Стажёр ЦОДД</span></div>
+                                </div>
+                                <div class="role-item">
+                                    <div class="role-icon">2</div>
+                                    <div><span class="highlight">Должность - Стажёр</span></div>
+                                </div>
+                                <div class="role-item">
+                                    <div class="role-icon">3</div>
+                                    <div><span class="highlight">Доступ - Сотрудник ЦОДД</span></div>
+                                </div>
+                            </div>
+                            
+                            <p>Публикуем <strong>Кадровый аудит</strong> по форме:</p>
+                            <div class="code-block">
+                                @[Ваш тег]<br>
+                                @[Тег нового сотрудника]<br>
+                                Принят на должность "Стажёр" - Собеседование
+                            </div>
+                            
+                            <p>Подзываем сотрудника для подписания контракта.</p>
+                            <p>После подписания просим пройти в гардероб, надеть <span class="highlight">"Патрульно-постовую форму одежды (в куртке-парке демисезонной), вариант №2"</span> и вернуться в строй.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">5</div>
+                    <div>
+                        <p><strong>Финальный шаг:</strong> После принятия всех кандидатов делаем общую фотокарточку для отчета.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p><strong>ОТДЕЛ КАДРОВ ЦОДД</strong></p>
+        <p>Памятка для сотрудников отдела кадров</p>
+        <div class="contact-info">
+            <p>Актуальная версия: Декабрь 2024</p>
+            <p>По вопросам обращаться к руководителю отдела кадров</p>
+        </div>
+    </footer>
+
+    <script>
+        // Добавляем интерактивность для ссылок-заглушек
+        document.querySelectorAll('.link-placeholder').forEach(link => {
+            link.addEventListener('click', function() {
+                alert('Вставьте сюда актуальную ссылку на соответствующий канал');
+            });
+        });
+        
+        // Плавная прокрутка для заголовков секций
+        document.querySelectorAll('.section-title').forEach(title => {
+            title.addEventListener('click', function() {
+                this.parentElement.scrollIntoView({behavior: 'smooth'});
+            });
+        });
+    </script>
+</body>
+</html>
